@@ -46,18 +46,27 @@ defmodule ToyRobot.Simulacao do
   """
   def posicionar(%Mesa{} = mesa, posicionamento) do
     if mesa |> Mesa.posicao_valida?(posicionamento) do
-      {:ok, %Simulacao{mesa: mesa, robo: struct(Robo, posicionamento)}}
+      {:ok,
+       %Simulacao{
+         mesa: mesa,
+         robo: %Robo{
+           norte: posicionamento.norte,
+           leste: posicionamento.leste,
+           direcao: posicionamento.direcao
+         }
+       }}
     else
       {:erro, :posicionamento_invalido}
     end
   end
 
   @doc """
-    Move o robô uma unidade na direção em que ele estiver olhando, a menos que o movimento esteja alem dos limites da mesa.
+    Move o robô uma unidade na direção em que ele estiver olhando.
+    Se o movimento for inválido, retorna a tupla {:erro, :no_limite_da_mesa}.
 
     ## Examples
 
-    ### Um movimento válido
+    ### Movimento válido
 
     iex> alias ToyRobot.{Robo, Mesa, Simulacao}
     [ToyRobot.Robo, ToyRobot.Mesa, ToyRobot.Simulacao]
@@ -85,7 +94,7 @@ defmodule ToyRobot.Simulacao do
       }
     }
 
-    ### Um movimento inválido:
+    ### Movimento inválido:
 
     iex> alias ToyRobot.{Robo, Mesa, Simulacao}
     [ToyRobot.Robo, ToyRobot.Mesa, ToyRobot.Simulacao]
@@ -106,13 +115,11 @@ defmodule ToyRobot.Simulacao do
   def mover_robo(%Simulacao{robo: robo, mesa: mesa} = simulacao) do
     with posicao_final_robo <- robo |> Robo.mover(),
          true <- mesa |> Mesa.posicao_valida?(posicao_final_robo) do
-      # Robo foi movido e posicao_valida? retorna que a posição é possível
       {
         :ok,
         %Simulacao{simulacao | robo: posicao_final_robo}
       }
     else
-      # posicao_valida? retorna false (não é possível o robo ocupar a posicao_final)
       false -> {:erro, :no_limite_da_mesa}
     end
   end
