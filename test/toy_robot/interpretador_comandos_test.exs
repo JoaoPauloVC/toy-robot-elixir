@@ -5,7 +5,14 @@ defmodule ToyRobot.InterpretadorComandosTest do
 
   test "interpreta todos os tipos de comandos" do
     comandos = ["POSICIONAR 1,2,NORTE", "MOVER", "ESQUERDA", "DIREITA", "REPORTAR"]
-    comandos |> InterpretadorComandos.interpretar_lista()
+
+    assert comandos |> InterpretadorComandos.interpretar_lista() == [
+             {:posicionar, %{norte: 1, leste: 2, direcao: :norte}},
+             :mover,
+             :rotacionar_esquerda,
+             :rotacionar_direita,
+             :reportar
+           ]
   end
 
   test "marca um comando quando ele é inválido" do
