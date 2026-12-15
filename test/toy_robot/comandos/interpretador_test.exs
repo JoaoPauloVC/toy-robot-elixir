@@ -1,12 +1,12 @@
-defmodule ToyRobot.InterpretadorComandosTest do
+defmodule ToyRobot.Comandos.InterpretadorTest do
   use ExUnit.Case, async: true
-  alias ToyRobot.InterpretadorComandos
-  doctest InterpretadorComandos
+  alias ToyRobot.Comandos.Interpretador
+  doctest Interpretador
 
   test "interpreta todos os tipos de comandos" do
     comandos = ["POSICIONAR 1,2,NORTE", "MOVER", "ESQUERDA", "DIREITA", "REPORTAR"]
 
-    assert comandos |> InterpretadorComandos.interpretar_lista() == [
+    assert comandos |> Interpretador.interpretar_lista() == [
              {:posicionar, %{norte: 1, leste: 2, direcao: :norte}},
              :mover,
              :rotacionar_esquerda,
@@ -17,7 +17,7 @@ defmodule ToyRobot.InterpretadorComandosTest do
 
   test "marca um comando quando ele é inválido" do
     comandos = ["RODAR", "GIRAR", "DESTRUIR"]
-    output = comandos |> InterpretadorComandos.interpretar_lista()
+    output = comandos |> Interpretador.interpretar_lista()
 
     assert output ==
              [

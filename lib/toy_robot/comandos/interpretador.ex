@@ -1,14 +1,14 @@
-defmodule ToyRobot.InterpretadorComandos do
+defmodule ToyRobot.Comandos.Interpretador do
   @doc """
   Interpreta comandos de uma lista de comandos, preparando-os para serem rodados.
 
   ## Examples
 
-  	iex> alias ToyRobot.InterpretadorComandos
-  	ToyRobot.InterpretadorComandos
+  	iex> alias ToyRobot.Comandos.Interpretador
+  	ToyRobot.Comandos.Interpretador
   	iex> comandos = ["POSICIONAR 1,2,NORTE", "MOVER", "ESQUERDA", "MOVER", "DIREITA", "MOVER", "REPORTAR"]
   	["POSICIONAR 1,2,NORTE", "MOVER", "ESQUERDA", "MOVER", "DIREITA", "MOVER", "REPORTAR"]
-  	iex> comandos |> InterpretadorComandos.interpretar_lista()
+  	iex> comandos |> Interpretador.interpretar_lista()
   	[
   		{:posicionar, %{norte: 1, leste: 2, direcao: :norte}},
   		:mover,
