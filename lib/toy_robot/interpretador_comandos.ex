@@ -20,17 +20,17 @@ defmodule ToyRobot.InterpretadorComandos do
   	]
   """
   def interpretar_lista(comandos) do
-    comandos |> Enum.map(&interpretar_comando/1)
+    comandos
+    |> Enum.map(&interpretar_comando/1)
   end
 
   defp interpretar_comando("POSICIONAR " <> posicao) do
     [norte, leste, direcao] = posicao |> String.split(",")
-    to_int = &String.to_integer/1
 
     {:posicionar,
      %{
-       norte: to_int.(norte),
-       leste: to_int.(leste),
+       norte: norte |> String.to_integer(),
+       leste: leste |> String.to_integer(),
        direcao: direcao |> String.downcase() |> String.to_atom()
      }}
   end
